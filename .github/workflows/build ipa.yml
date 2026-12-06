@@ -1,4 +1,4 @@
-name: Build Peco iOS IPA
+name: Build YouTube Viewer iOS IPA
 
 on:
   workflow_dispatch:
@@ -22,8 +22,8 @@ jobs:
       - name: Build Xcode project (Unsigned)
         run: |
           xcodebuild \
-            -project "Peco.xcodeproj" \
-            -scheme "Peco" \
+            -project "YouTube Viewer.xcodeproj" \
+            -scheme "YouTube Viewer" \
             -sdk iphoneos \
             -configuration Release \
             -derivedDataPath "$RUNNER_TEMP/DerivedData" \
@@ -35,12 +35,12 @@ jobs:
       - name: Package into IPA
         run: |
           mkdir -p "$RUNNER_TEMP/Payload"
-          cp -r "$RUNNER_TEMP/DerivedData/Build/Products/Release-iphoneos/Peco.app" "$RUNNER_TEMP/Payload/"
+          cp -r "$RUNNER_TEMP/DerivedData/Build/Products/Release-iphoneos/YouTube Viewer.app" "$RUNNER_TEMP/Payload/"
           cd "$RUNNER_TEMP"
-          zip -r "Peco.ipa" Payload
+          zip -r "YouTube Viewer.ipa" Payload
 
       - name: Upload IPA artifact
         uses: actions/upload-artifact@v4
         with:
-          name: Peco-iOS-IPA
-          path: ${{ runner.temp }}/Peco.ipa
+          name: YouTube-Viewer-iOS-IPA
+          path: ${{ runner.temp }}/YouTube Viewer.ipa
